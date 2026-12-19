@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: product-order-system
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:product_management_db}?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:saii}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        format_sql: true
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+server:
+  port: ${SERVER_PORT:8080}
+
+app:
+  security:
+    jwt:
+      secret: ${JWT_SECRET:dev-only-jwt-secret-key-please-override-with-32-plus-bytes}
+      expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+  bootstrap:
+    super-admin:
+      enabled: ${BOOTSTRAP_SUPER_ADMIN_ENABLED:false}
+      email: ${BOOTSTRAP_SUPER_ADMIN_EMAIL:}
+      password: ${BOOTSTRAP_SUPER_ADMIN_PASSWORD:}
+      full-name: ${BOOTSTRAP_SUPER_ADMIN_NAME:System Super Admin}

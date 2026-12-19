@@ -1,0 +1,27 @@
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### IntelliJ IDEA / Eclipse / VS Code ###
+.idea/
+*.iws
+*.iml
+*.ipr
+.classpath
+.project
+.settings/
+.vscode/
+
+### Environment & OS ###
+.env
+.env.local
+.env.*
+*.pem
+*.key
+*.p12
+*.jks
+application-local.yml
+*.log
+.DS_Store
+Thumbs.db
